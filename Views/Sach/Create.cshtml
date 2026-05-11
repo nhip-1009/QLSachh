@@ -1,0 +1,99 @@
+﻿@model QLSachh.Models.Sach
+
+@{
+    ViewData["Title"] = "Thêm Sách Mới";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml"; 
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-header bg-primary text-white py-3 rounded-top-4">
+            <h4 class="mb-0"><i class="fa-solid fa-book-medical me-2"></i>Thêm Sách Vào Kho</h4>
+        </div>
+        <div class="card-body p-4">
+            @* QUAN TRỌNG: Phải có enctype="multipart/form-data" để gửi được file ảnh *@
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    @* 1. NHẬP TÊN SÁCH (Tự động xử lý ở Controller) *@
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tên cuốn sách</label>
+                        <input type="text" name="TenSachMoi" class="form-control shadow-sm" placeholder="Ví dụ: Đắc Nhân Tâm, Lập trình C#..." required />
+                        <small class="text-muted">Hệ thống sẽ tự tạo mã nếu tên sách này chưa có.</small>
+                    </div>
+
+                    @* 2. NHẬP THỂ LOẠI (MỚI THÊM) *@
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Thể loại sách</label>
+                        <input type="text" name="TenTheLoaiMoi" class="form-control shadow-sm" placeholder="Ví dụ: Văn học, Công nghệ, Kỹ năng..." required />
+                        <small class="text-muted">Nhập tên loại sách để hệ thống tự phân loại.</small>
+                    </div>
+                </div>
+
+                <div class="row">
+                    @* 3. CHỌN ẢNH BÌA (Bấm là chọn file từ máy) *@
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold">Ảnh bìa sách (Chọn file từ máy tính)</label>
+                        <input type="file" name="fAnhBia" class="form-control shadow-sm" accept="image/*" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @* 4. GIÁ TRỊ SÁCH *@
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="DonGia" class="form-label fw-bold">Giá tiền (Đền bù)</label>
+                        <div class="input-group">
+                            <input asp-for="DonGia" class="form-control shadow-sm" type="number" />
+                            <span class="input-group-text">VNĐ</span>
+                        </div>
+                        <span asp-validation-for="DonGia" class="text-danger"></span>
+                    </div>
+
+                    @* 5. SỐ LƯỢNG *@
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="SoLuong" class="form-label fw-bold">Số lượng nhập</label>
+                        <input asp-for="SoLuong" class="form-control shadow-sm" type="number" />
+                        <span asp-validation-for="SoLuong" class="text-danger"></span>
+                    </div>
+
+                    @* 6. NĂM XUẤT BẢN *@
+                    <div class="col-md-4 mb-3">
+                         <label asp-for="NamXb" class="form-label fw-bold">Năm XB</label>
+                         <input asp-for="NamXb" class="form-control shadow-sm" />
+                         <span asp-validation-for="NamXb" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    @* 7. NHÀ XUẤT BẢN *@
+                    <div class="col-md-12 mb-3">
+                         <label asp-for="NhaXb" class="form-label fw-bold">Nhà xuất bản</label>
+                         <input asp-for="NhaXb" class="form-control shadow-sm" />
+                         <span asp-validation-for="NhaXb" class="text-danger"></span>
+                   </div>
+                </div>
+
+                @* 8. MÔ TẢ (Ô nhập dài) *@
+                <div class="mb-4">
+                    <label asp-for="MoTa" class="form-label fw-bold">Mô tả nội dung</label>
+                    <textarea asp-for="MoTa" class="form-control shadow-sm" rows="4" placeholder="Nhập tóm tắt nội dung sách..."></textarea>
+                    <span asp-validation-for="MoTa" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2 pt-2">
+                    <button type="submit" class="btn btn-primary px-5 rounded-pill shadow">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>Lưu vào hệ thống
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">
+                        Hủy bỏ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

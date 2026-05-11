@@ -1,0 +1,80 @@
+﻿@model QLSachh.Models.Nguoidung
+
+@{
+    ViewData["Title"] = "Đăng ký thành viên";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0" style="border-radius: 20px;">
+                <div class="card-body p-5">
+                    
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-primary">ĐĂNG KÝ</h2>
+                        <div style="height: 3px; width: 50px; background-color: #0d6efd; margin: 10px auto;"></div>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center mb-3">@ViewBag.Error</div>
+                    }
+
+                    <form asp-action="Register" method="post">
+                        <!-- Họ tên -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Họ và Tên</label>
+                            <input asp-for="TenNguoiDung" class="form-control bg-light" placeholder="Nhập họ và tên" required />
+                        </div>
+
+                        <!-- Ngày sinh -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Ngày sinh</label>
+                            <input asp-for="NgaySinh" type="date" class="form-control bg-light" required />
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Email (Tên đăng nhập)</label>
+                            <input asp-for="TenDangNhap" type="email" class="form-control bg-light" placeholder="user@gmail.com" required />
+                        </div>
+
+                        <!-- Mật khẩu -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">Mật khẩu</label>
+                            <div class="input-group">
+                                <input asp-for="MatKhau" type="password" id="regPass" class="form-control bg-light border-end-0" placeholder="nhập mật khẩu" required />
+                                <span class="input-group-text bg-light border-start-0" style="cursor: pointer;" onclick="toggleRegPass()">
+                                    <i id="regEye" class="fa-solid fa-eye text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid shadow-sm">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold" style="border-radius: 12px;">
+                                ĐĂNG KÝ NGAY
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleRegPass() {
+            const input = document.getElementById('regPass');
+            const icon = document.getElementById('regEye');
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = "password";
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+}

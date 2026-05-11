@@ -1,0 +1,40 @@
+﻿@model QLSachh.Models.BcSachtratre
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>BcSachtratre</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Ngay" />
+            <input type="hidden" asp-for="MaCuonSach" />
+            <div class="form-group">
+                <label asp-for="NgayMuon" class="control-label"></label>
+                <input asp-for="NgayMuon" class="form-control" />
+                <span asp-validation-for="NgayMuon" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoNgayTre" class="control-label"></label>
+                <input asp-for="SoNgayTre" class="form-control" />
+                <span asp-validation-for="SoNgayTre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

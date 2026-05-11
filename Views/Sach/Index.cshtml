@@ -1,0 +1,151 @@
+﻿@model IEnumerable<QLSachh.Models.Sach>
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Quản lý kho sách";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark m-0">Quản Lý Kho Sách</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                <li class="breadcrumb-item active">Danh mục sách</li>
+            </ol>
+        </nav>
+    </div>
+    <a asp-action="Create" class="btn btn-primary rounded-pill shadow-sm px-4">
+        <i class="fa-solid fa-plus me-2"></i>Thêm Sách Mới
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light text-secondary text-uppercase small fw-bold">
+                    <tr>
+                        <th class="border-0" style="width: 35%;">Thông tin & Mô tả</th>
+                        <th class="border-0">Thể loại</th>
+                        <th class="border-0 text-center">Tồn kho</th>
+                        <th class="border-0 text-end">Giá trị sách</th>
+                        <th class="border-0 text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-start">
+                                    @* HIỂN THỊ ẢNH BÌA *@
+                                    <div class="me-3">
+                                        @if (!string.IsNullOrEmpty(item.AnhBia)) {
+                                            <img src="~/images/@item.AnhBia" 
+                                                 style="width:60px; height:85px; object-fit:cover; border-radius:8px;" 
+                                                 class="shadow-sm border" 
+                                                 alt="Bìa sách" />
+                                        } else {
+                                            <div class="bg-light p-2 rounded text-center d-flex align-items-center justify-content-center" 
+                                                 style="width:60px; height:85px; border: 1px dashed #ccc;">
+                                                <i class="fa-solid fa-book-open fa-lg text-primary opacity-50"></i>
+                                            </div>
+                                        }
+                                    </div>
+                                    
+                                    <div style="flex: 1;">
+                                        @* TÊN SÁCH *@
+                                        <div class="fw-bold text-dark" style="font-size: 1.05rem; line-height: 1.2;">
+                                            @(item.MaTuaSachNavigation?.TenTuaSach ?? "Chưa có tên")
+                                        </div>
+                                        
+                                        @* MÔ TẢ VÀ NÚT XEM THÊM *@
+                                        <div class="mt-1">
+                                            <div class="text-muted small text-truncate-2" style="max-width: 250px;">
+                                                @item.MoTa
+                                            </div>
+                                            @if (!string.IsNullOrEmpty(item.MoTa) && item.MoTa.Length > 50) {
+                                                <a href="javascript:void(0)" 
+                                                   class="small text-primary fw-bold text-decoration-none" 
+                                                   onclick="alert('@item.MoTa?.Replace("'", "\\'")')">
+                                                   Xem thêm...
+                                                </a>
+                                            }
+                                        </div>
+                                        
+                                        <div class="mt-1">
+                                            <small class="text-secondary" style="font-size: 0.75rem;">
+                                                NXB: @item.NhaXb | Năm: @item.NamXb
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-soft-primary text-primary border border-primary px-3">
+                                    @(item.MaTuaSachNavigation?.MaTheLoaiNavigation?.TenTheLoai ?? "Chưa phân loại")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                @if (item.SoLuongConLai <= 5) {
+                                    <div class="badge bg-danger p-2 mb-1" style="min-width: 100px;">
+                                        <i class="fa-solid fa-triangle-exclamation me-1"></i> Còn: @item.SoLuongConLai
+                                    </div>
+                                } else {
+                                    <div class="badge bg-success p-2 mb-1" style="min-width: 100px;">
+                                        <i class="fa-solid fa-check-circle me-1"></i> Còn: @item.SoLuongConLai
+                                    </div>
+                                }
+                                <div class="small text-muted">Tổng: <strong>@item.SoLuong</strong></div>
+                            </td>
+                            <td class="text-end fw-bold text-secondary" style="font-size: 1.1rem;">
+                                @(item.DonGia?.ToString("N0") ?? "0") <small class="fw-normal">đ</small>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group shadow-sm rounded">
+                                    @* NÚT SỬA *@
+                                    <a asp-action="Edit" asp-route-id="@item.MaSach" class="btn btn-sm btn-white text-warning" title="Sửa">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </a>
+
+                                    @* NÚT CHI TIẾT *@
+                                    <a asp-action="Details" asp-route-id="@item.MaSach" class="btn btn-sm btn-white text-info" title="Chi tiết">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                    </a>
+
+                                    @* NÚT XÓA: Gửi POST trực tiếp bằng Form *@
+                                    <form asp-action="Delete" asp-route-id="@item.MaSach" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa cuốn sách này không?');" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-white text-danger" title="Xóa">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-soft-primary { background-color: #e7f1ff; }
+    .btn-white { background: white; border: 1px solid #eee; }
+    .btn-white:hover { background: #f8f9fa; }
+    .badge { font-weight: 600; font-size: 0.85rem; }
+    
+    .text-truncate-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;  
+        overflow: hidden;
+        line-height: 1.4;
+    }
+
+    img { transition: transform 0.2s; cursor: zoom-in; }
+    img:hover { transform: scale(1.1); }
+    
+    tr:hover { background-color: #fcfcfc; }
+</style>

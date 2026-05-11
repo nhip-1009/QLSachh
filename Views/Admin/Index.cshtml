@@ -1,0 +1,106 @@
+﻿@model IEnumerable<QLSachh.Models.Phieumuontra>
+
+@{
+    ViewData["Title"] = "Tổng quan";
+    // Ép trang này sử dụng Layout chung có Sidebar ADMIN HỆ THỐNG
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml"; 
+}
+
+@* Chỉ giữ lại phần Ruột (Content), xóa toàn bộ thẻ <html>, <head>, <body> và <div class="sidebar"> cũ *@
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="fw-bold text-dark m-0">Tổng Quan Thư Viện</h2>
+        <p class="text-muted">Chào mừng trở lại, Admin!</p>
+    </div>
+    <div class="bg-white p-2 px-3 rounded-pill shadow-sm border">
+        <i class="fa-solid fa-calendar-day text-primary me-2"></i>
+        <span class="fw-bold">@DateTime.Now.ToString("dd/MM/yyyy")</span>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3 shadow-sm border-0" style="border-radius: 15px;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small opacity-75 fw-bold">TỔNG ĐẦU SÁCH</div>
+                    <h2 class="fw-bold m-0">@ViewBag.TongDauSach</h2>
+                </div>
+                <i class="fa-solid fa-book fa-2x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3 shadow-sm border-0" style="border-radius: 15px;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small opacity-75 fw-bold">ĐỘC GIẢ</div>
+                    <h2 class="fw-bold m-0">@ViewBag.TongDocGia</h2>
+                </div>
+                <i class="fa-solid fa-user-check fa-2x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark p-3 shadow-sm border-0" style="border-radius: 15px;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small opacity-75 fw-bold">ĐANG MƯỢN</div>
+                    <h2 class="fw-bold m-0">@ViewBag.DangMuon</h2>
+                </div>
+                <i class="fa-solid fa-hourglass-half fa-2x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-danger text-white p-3 shadow-sm border-0" style="border-radius: 15px;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small opacity-75 fw-bold">PHIẾU THU</div>
+                    <h2 class="fw-bold m-0">@ViewBag.PhieuThu</h2>
+                </div>
+                <i class="fa-solid fa-file-invoice-dollar fa-2x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-container bg-white p-4 rounded-4 shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold text-primary m-0"><i class="fa-solid fa-list me-2"></i> 5 Phiếu mượn gần đây nhất</h5>
+        <a asp-controller="Phieumuontras" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-pill">Xem tất cả</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã Phiếu</th>
+                    <th>Độc Giả</th>
+                    <th class="text-center">Ngày Mượn</th>
+                    <th class="text-center">Hạn Trả</th>
+                    <th class="text-center">Trạng Thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null) {
+                    foreach (var item in Model) {
+                        <tr>
+                            <td class="fw-bold text-primary">@item.SoPhieuMuonTra</td>
+                            <td>@(item.MaDocGiaNavigation?.TenDocGia ?? item.MaDocGia)</td>
+                            <td class="text-center">@(item.NgayMuon?.ToString("dd/MM/yyyy") ?? "---")</td>
+                            <td class="text-center">@(item.HanTra?.ToString("dd/MM/yyyy") ?? "---")</td>
+                            <td class="text-center">
+                                @if(item.NgayTra == null) {
+                                    <span class="badge rounded-pill bg-warning text-dark px-3">Đang mượn</span>
+                                } else {
+                                    <span class="badge rounded-pill bg-success px-3">Đã trả</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

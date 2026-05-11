@@ -1,0 +1,47 @@
+﻿@model QLSachh.Models.BcSachtratre
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>BcSachtratre</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Ngay" class="control-label"></label>
+                <input asp-for="Ngay" class="form-control" />
+                <span asp-validation-for="Ngay" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaCuonSach" class="control-label"></label>
+                <select asp-for="MaCuonSach" class ="form-control" asp-items="ViewBag.MaCuonSach"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayMuon" class="control-label"></label>
+                <input asp-for="NgayMuon" class="form-control" />
+                <span asp-validation-for="NgayMuon" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoNgayTre" class="control-label"></label>
+                <input asp-for="SoNgayTre" class="form-control" />
+                <span asp-validation-for="SoNgayTre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

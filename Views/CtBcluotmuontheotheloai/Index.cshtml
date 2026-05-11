@@ -1,0 +1,53 @@
+﻿@model IEnumerable<QLSachh.Models.CtBcluotmuontheotheloai>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SoLuotMuon)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TiLe)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaBaoCaoNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaTheLoaiNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoLuotMuon)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TiLe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaBaoCaoNavigation.MaBaoCao)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaTheLoaiNavigation.MaTheLoai)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,46 @@
+﻿@model QLSachh.Models.Phieunhapsach
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <form asp-action="Create" method="post">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white"><h4>Nhập Sách Vào Kho</h4></div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label>Số Phiếu Nhập (Mã tự đặt)</label>
+                        <input name="SoPhieuNhap" class="form-control" required />
+                    </div>
+                </div>
+
+                <h5>Danh sách sách nhập</h5>
+                <table class="table table-bordered" id="tblChiTiet">
+                    <thead>
+                        <tr>
+                            <th>Sách</th>
+                            <th style="width: 150px;">Số lượng</th>
+                            <th style="width: 200px;">Đơn giá nhập</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <select name="chiTiets[0].MaSach" class="form-select">
+                                    @foreach (var s in ViewBag.ListSach)
+                                    {
+                                        <option value="@s.MaSach">@s.MaTuaSachNavigation.TenTuaSach (Mã: @s.MaSach)</option>
+                                    }
+                                </select>
+                            </td>
+                            <td><input name="chiTiets[0].SoLuongNhap" type="number" class="form-control" /></td>
+                            <td><input name="chiTiets[0].DonGia" type="number" class="form-control" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="submit" class="btn btn-success">Xác nhận nhập kho</button>
+            </div>
+        </div>
+    </form>
+</div>

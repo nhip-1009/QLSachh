@@ -1,0 +1,102 @@
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Hệ Thống</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body { overflow-x: hidden; background-color: #f8f9fc; font-family: 'Segoe UI', sans-serif; }
+        .sidebar { min-height: 100vh; width: 260px; background-color: #0d6efd; color: white; transition: all 0.3s; position: sticky; top: 0; z-index: 1000; }
+        .nav-link { color: rgba(255,255,255,0.8); margin: 2px 15px; border-radius: 8px; font-size: 0.9rem; transition: 0.2s; }
+        .nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.2); color: white; border-left: 4px solid white; }
+        .sidebar-header { padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .section-title { font-size: 0.7rem; font-weight: bold; padding: 15px 25px 5px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+        .topbar { background: white; padding: 15px 30px; box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1); }
+        .admin-avatar { width: 70px; height: 70px; border: 3px solid rgba(255,255,255,0.2); object-fit: cover; }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <div class="sidebar shadow">
+            <div class="sidebar-header text-center">
+                <div class="mb-3">
+                    <img src="https://ui-avatars.com/api/?name=Admin+He+Thong&background=fff&color=0D6EFD&size=128" class="rounded-circle admin-avatar shadow-sm" alt="Admin">
+                </div>
+                <h6 class="fw-bold mb-0">ADMIN HỆ THỐNG</h6>
+                <small class="opacity-75">Quản Trị Viên</small>
+            </div>
+
+            <div class="nav flex-column mt-2">
+                <a class="nav-link active" asp-controller="Admin" asp-action="Index">
+                    <i class="fas fa-gauge-high me-2"></i> Dashboard
+                </a>
+                
+                <div class="section-title">Quản lý kho sách</div>
+                <a class="nav-link" asp-controller="Sach" asp-action="Index">
+                    <i class="fas fa-book me-2"></i> Sách
+                </a>
+
+                <a class="nav-link" asp-controller="DanhMuc" asp-action="Index">
+                    <i class="fas fa-tags me-2"></i> Thể loại & Tác giả
+                </a>
+
+                <a class="nav-link" asp-controller="PhieuNhap" asp-action="Index">
+                    <i class="fas fa-file-import me-2"></i> Phiếu nhập sách
+                </a>
+
+                <div class="section-title">Quản lý độc giả</div>
+                <a class="nav-link" asp-controller="DocGia" asp-action="Index">
+                    <i class="fas fa-users me-2"></i> Độc giả
+                </a>
+
+                <a class="nav-link" asp-controller="PhieuThu" asp-action="Index">
+                    <i class="fas fa-receipt me-2"></i> Phiếu thu tiền phạt
+                </a>
+
+                <div class="section-title">Giao dịch & Báo cáo</div>
+                <a class="nav-link" asp-controller="Phieumuontras" asp-action="Index">
+                    <i class="fas fa-exchange-alt me-2"></i> Mượn trả sách
+                </a>
+                <a class="nav-link" asp-controller="BaoCao" asp-action="Index">
+                    <i class="fas fa-chart-pie me-2"></i> Báo cáo thống kê
+                </a>
+
+                <div class="section-title">Hệ thống</div>
+                <a class="nav-link" asp-controller="Nguoidungs" asp-action="Index">
+                    <i class="fas fa-user-shield me-2"></i> Phân quyền
+                </a>
+                <a class="nav-link" asp-controller="Thamsos" asp-action="Index">
+                    <i class="fas fa-gear me-2"></i> Quy định
+                </a>
+                <a class="nav-link text-warning mt-4 mb-4" asp-controller="Nguoidung" asp-action="Logout">
+                    <i class="fas fa-power-off me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </div>
+
+        <div class="flex-grow-1">
+            <header class="topbar d-flex justify-content-between align-items-center mb-4">
+                <h6 class="m-0 font-weight-bold text-primary">Hệ Thống Quản Lý Thư Viện Ver 2.0</h6>
+                <div class="user-info d-flex align-items-center">
+                    <div class="text-end me-3">
+                        <p class="m-0 small text-gray-600">Xin chào,</p>
+                        <p class="m-0 small fw-bold text-dark">Quản Trị Viên</p>
+                    </div>
+                    <img class="rounded-circle border" src="https://ui-avatars.com/api/?name=Admin&background=0D6EFD&color=fff" width="35" height="35">
+                </div>
+            </header>
+
+            <main class="container-fluid px-4 pb-5">
+                @RenderBody()
+            </main>
+        </div> @* --- QUAN TRỌNG: Đóng flex-grow-1 --- *@
+    </div> @* --- QUAN TRỌNG: Đóng d-flex --- *@
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

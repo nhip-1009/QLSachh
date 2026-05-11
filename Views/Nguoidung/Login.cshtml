@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập hệ thống";
+}
+
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0" style="border-radius: 20px;">
+                <div class="card-body p-5">
+                    
+                    <div class="text-center mb-4">
+                        <h1 class="display-6 fw-bold text-primary">Đăng nhập</h1>
+                        <div style="height: 4px; width: 60px; background-color: #0d6efd; margin: 10px auto; border-radius: 2px;"></div>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger border-0 shadow-sm text-center mb-4 py-2">
+                            <i class="fa-solid fa-circle-exclamation"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    @* Đảm bảo asp-action và asp-controller chính xác *@
+                    <form asp-action="Login" asp-controller="Nguoidung" method="post">
+                        @Html.AntiForgeryToken() @* Thêm dòng này để bảo mật và khớp với Controller *@
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-muted">Email đăng nhập</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-primary">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                @* QUAN TRỌNG NHẤT: name="TenDangNhap" *@
+                                <input type="text" name="TenDangNhap" class="form-control bg-light border-start-0"
+                                       placeholder="example@gmail.com" required style="height: 50px;">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-muted">Mật khẩu</label>
+                            <div class="input-group shadow-none">
+                                <span class="input-group-text bg-light border-end-0 text-primary">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                @* QUAN TRỌNG NHẤT: name="MatKhau" *@
+                                <input type="password" id="passInput" name="MatKhau" class="form-control bg-light border-start-0 border-end-0"
+                                       placeholder="Nhập mật khẩu" required style="height: 50px;">
+                                <span class="input-group-text bg-light border-start-0" style="cursor: pointer;" onclick="togglePass()">
+                                    <i id="eyeBtn" class="fa-solid fa-eye text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            @* Chắc chắn nút này nằm TRONG thẻ form *@
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold"
+                                    style="background-color: #5c6bc0; border: none; height: 55px; border-radius: 12px;">
+                                ĐĂNG NHẬP
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <span class="text-muted small">Chưa có tài khoản? </span>
+                        <a asp-action="Register" class="text-primary fw-bold text-decoration-none small">Đăng ký ngay</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePass() {
+            const input = document.getElementById('passInput');
+            const icon = document.getElementById('eyeBtn');
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = "password";
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+}

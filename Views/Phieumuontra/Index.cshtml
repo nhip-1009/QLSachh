@@ -1,0 +1,65 @@
+﻿@model IEnumerable<QLSachh.Models.Phieumuontra>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayMuon)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HanTra)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayTra)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoTienPhat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaCuonSachNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaDocGiaNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayMuon)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HanTra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayTra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoTienPhat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaCuonSachNavigation.MaCuonSach)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaDocGiaNavigation.MaDocGia)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.SoPhieuMuonTra">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.SoPhieuMuonTra">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.SoPhieuMuonTra">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

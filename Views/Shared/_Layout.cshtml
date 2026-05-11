@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QUẢN LÝ SÁCH</title>
+    
+    <!-- 1. Tích hợp Font Awesome để hiện Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QLSachh.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <!-- 2. Thanh Menu (Navbar) mới giống mẫu -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3 p-2">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-book-bookmark"></i> QUẢN LÝ SÁCH
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Theloai" asp-action="Index">
+                                <i class="fa-solid fa-tags text-primary"></i> Thể loại
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Tuasach" asp-action="Index">
+                                <i class="fa-solid fa-book text-primary"></i> Đầu sách
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Sach" asp-action="Index">
+                                <i class="fa-solid fa-warehouse text-primary"></i> Kho sách
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Phieumuontra" asp-action="Index">
+                                <i class="fa-solid fa-file-export text-success"></i> Mượn sách
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Phieumuontra" asp-action="Index">
+                                <i class="fa-solid fa-file-import text-success"></i> Trả sách
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <!-- Nút Đăng nhập / Đăng ký ở góc phải -->
+                    <div class="d-flex">
+                        <a class="btn btn-outline-primary me-2 rounded-pill" asp-controller="Nguoidung" asp-action="Login">
+                            <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+                        </a>
+                        <a class="btn btn-primary rounded-pill" asp-controller="Nguoidung" asp-action="Register">
+                            <i class="fa-solid fa-user-plus"></i> Đăng ký
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid px-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-light">
+        <div class="container text-center py-3">
+            &copy; 2026 - <strong>QUẢN LÝ SÁCH</strong> - <a asp-area="" asp-controller="Home" asp-action="Privacy">Bảo mật hệ thống</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

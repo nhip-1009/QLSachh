@@ -1,0 +1,27 @@
+﻿@model QLSachh.Models.Phieuthu
+
+@{
+    ViewData["Title"] = "Lập Phiếu Thu Tiền Phạt";
+}
+
+<div class="container-fluid">
+    <h1 class="mt-4">Lập Phiếu Thu Tiền Phạt</h1>
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Chọn Độc Giả (Đang nợ)</label>
+                    <select asp-for="MaDocGia" class="form-select" asp-items="ViewBag.MaDocGia"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Số Tiền Thu (VNĐ)</label>
+                    <input asp-for="SoTienThu" type="number" class="form-control" required />
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Lưu Phiếu Thu</button>
+                    <a asp-action="Index" class="btn Hex-secondary">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
